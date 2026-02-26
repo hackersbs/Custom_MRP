@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mrp_bom_custom,mrp.bom.custom,mrp.model_mrp_bom,,1,1,1,1
+access_mrp_production_custom,mrp.production.custom,mrp.model_mrp_production,,1,1,1,1

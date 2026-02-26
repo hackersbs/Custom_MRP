@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="custom_mrp.WorkshopDashboard" owl="1">
+        <div class="o_workshop_dashboard p-4">
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="card shadow-sm border-0 text-center p-3 bg-white">
+                        <h3 class="text-warning"><t t-esc="state.stats.waiting"/></h3>
+                        <div class="text-muted">Waiting for Parts</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card shadow-sm border-0 text-center p-3 bg-white">
+                        <h3 class="text-info"><t t-esc="state.stats.ready"/></h3>
+                        <div class="text-muted">Ready to Start</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card shadow-sm border-0 text-center p-3 bg-white">
+                        <h3 class="text-primary"><t t-esc="state.stats.in_progress"/></h3>
+                        <div class="text-muted">On Floor</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card shadow-sm border-0 text-center p-3 bg-white">
+                        <h3 class="text-danger"><t t-esc="state.stats.quality"/></h3>
+                        <div class="text-muted">Quality Check</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0 bg-white p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="mb-0">Sanke's Workstation - Active Manufacturing Orders</h4>
+                    <button class="btn btn-primary" t-on-click="createMO">Create New Order</button>
+                </div>
+                <table class="table table-hover">
+                    <thead class="thead-light">
+                        <tr>
+                            <th>MO Reference</th>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Status</th>
+                            <th>Planned Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="state.mos" t-as="mo" t-key="mo.id">
+                            <tr t-on-click="() => this.openMO(mo.id)" style="cursor: pointer;">
+                                <td><strong><t t-esc="mo.name"/></strong></td>
+                                <td><t t-esc="mo.product_id[1]"/></td>
+                                <td><t t-esc="mo.qty_producing"/></td>
+                                <td>
+                                    <span t-attf-class="badge rounded-pill #{mo.dashboard_status === 'in_progress' ? 'bg-primary' : (mo.dashboard_status === 'quality' ? 'bg-danger' : 'bg-secondary')}">
+                                        <t t-esc="mo.dashboard_status"/>
+                                    </span>
+                                </td>
+                                <td><t t-esc="mo.date_start"/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+            <div class="card shadow-sm border-0 bg-white p-4 mt-4 mb-5">
+                <h4 class="mb-4">Fun Zone - Sanke Game</h4>
+                <div class="o_snake_game_container position-relative">
+                    <canvas t-ref="snakeCanvas" class="o_snake_board" width="400" height="400"></canvas>
+                    <div t-if="state.game.isGameOver" class="o_snake_game_over">
+                        <h2>GAME OVER!</h2>
+                        <p>Score: <t t-esc="state.game.score"/></p>
+                        <button class="btn btn-danger" t-on-click="startGame">Try Again</button>
+                    </div>
+                    <div class="o_snake_controls">
+                        <div class="o_snake_score">Score: <t t-esc="state.game.score"/></div>
+                        <button t-if="!state.game.isRunning" class="btn btn-success" t-on-click="startGame">Start Sanke Game</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

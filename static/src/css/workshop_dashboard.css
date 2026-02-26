@@ -1,0 +1,54 @@
+.o_workshop_dashboard {
+    background: #f8f9fa;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow-y: auto;
+    padding-bottom: 50px;
+}
+
+.o_snake_game_container {
+    background: #1a1a1a;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.o_snake_board {
+    background: #000;
+    border: 2px solid #333;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.o_snake_controls {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.o_snake_score {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 24px;
+    color: #0f0;
+    text-shadow: 0 0 5px #0f0;
+}
+
+.o_snake_game_over {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: #f00;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    border: 2px solid #f00;
+    z-index: 10;
+}
